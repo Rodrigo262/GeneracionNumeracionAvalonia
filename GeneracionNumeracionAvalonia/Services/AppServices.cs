@@ -9,6 +9,7 @@ using Avalonia.Platform.Storage;
 using GeneracionNumeracionAvalonia.Models;
 using GeneracionNumeracionAvalonia.Resources;
 using MsBox.Avalonia;
+using MsBox.Avalonia.Dto;
 using MsBox.Avalonia.Enums;
 using Serilog;
 
@@ -37,10 +38,28 @@ public interface IAppLifetime
     void Shutdown();
 }
 
-public sealed class MessageBoxService : IMessageBox
+public sealed class MessageBoxService(IClassicDesktopStyleApplicationLifetime desktop) : IMessageBox
 {
-    public Task<ButtonResult> ShowAsync(string title, string message, ButtonEnum buttons, Icon icon) =>
-        MessageBoxManager.GetMessageBoxStandard(title, message, buttons, icon).ShowAsync();
+    public Task<ButtonResult> ShowAsync(string title, string message, ButtonEnum buttons, Icon icon)
+    {
+        var box = MessageBoxManager.GetMessageBoxStandard(new MessageBoxStandardParams
+        {
+            ContentTitle = title,
+            ContentMessage = message,
+            ButtonDefinitions = buttons,
+            Icon = icon,
+            // Ancho fijo y alto según el texto: con el tamaño por defecto el mensaje se cortaba.
+            Width = 440,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        });
+
+        // Como diálogo de la ventana principal: queda centrado encima y la bloquea mientras está abierto.
+        return desktop.MainWindow is { IsVisible: true } owner
+            ? box.ShowWindowDialogAsync(owner)
+            : box.ShowAsync();
+    }
 }
 
 public sealed class SerilogLogger : IAppLogger, IDisposable
