@@ -94,7 +94,7 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Copyright © 2024-2026 | Artes Gráficas Díaz-Hellín.
+        ///   Looks up a localized string similar to Copyright © 2024-2027 | Artes Gráficas Díaz-Hellín.
         /// </summary>
         public static string Copyright {
             get {
