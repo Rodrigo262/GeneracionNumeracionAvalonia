@@ -56,5 +56,7 @@
       <StronglyTypedClassName>AppResources</StronglyTypedClassName>
       <PublicClass>true</PublicClass>
     </EmbeddedResource>
+    <!-- Si un IDE vuelve a generar la copia antigua junto al .resx, se ignora para no duplicar la clase. -->
+    <Compile Remove="Resources\AppResources.Designer.cs" />
   </ItemGroup>
 </Project>

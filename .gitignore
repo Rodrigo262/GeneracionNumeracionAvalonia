@@ -407,3 +407,6 @@ App/
 # Salidas de empaquetado
 artifacts/
 installer/output/
+
+# Lo genera MSBuild en obj/ al compilar
+GeneracionNumeracionAvalonia/Resources/AppResources.Designer.cs
