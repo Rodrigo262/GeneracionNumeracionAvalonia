@@ -11,39 +11,40 @@ namespace GeneracionNumeracionAvalonia;
 
 public partial class App : Application
 {
-    public static IServiceProvider? ServiceProvider { get; set; }
-    public static IClassicDesktopStyleApplicationLifetime? GeneradorApp { get; set; }
-    public override void Initialize()
-    {
-        AvaloniaXamlLoader.Load(this);
-    }
-    public override void RegisterServices()
-    {
-        base.RegisterServices();
-        ConfigureDesktopServices();
-    }
-
-    public static void ConfigureDesktopServices()
-    {
-        IServiceCollection serviceCollection = new ServiceCollection();
-
-        // Services
-        serviceCollection.AddSingleton<IMessageBox, MessageBoxService>();
-        serviceCollection.AddSingleton<ILogger, Logger>();
-        ServiceProvider = serviceCollection.BuildServiceProvider();
-    }
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            GeneradorApp = desktop;
+            var services = ConfigureServices(desktop);
+            var logger = services.GetRequiredService<IAppLogger>();
+
+            AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+                logger.LogError(e.ExceptionObject as Exception ?? new Exception("Unknown error"), "Unhandled exception");
+
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainWindowViewModel(),
+                DataContext = services.GetRequiredService<MainWindowViewModel>(),
             };
+
+            // Cierra el log (vacía el buffer al archivo) al salir.
+            desktop.Exit += (_, _) => services.Dispose();
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    static ServiceProvider ConfigureServices(IClassicDesktopStyleApplicationLifetime desktop)
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton(desktop);
+        services.AddSingleton<IAppLogger, SerilogLogger>();
+        services.AddSingleton<IMessageBox, MessageBoxService>();
+        services.AddSingleton<IFileDialogService, FileDialogService>();
+        services.AddSingleton<INumberingExporter, NumberingExporter>();
+        services.AddSingleton<IAppLifetime, AppLifetime>();
+        services.AddTransient<MainWindowViewModel>();
+        return services.BuildServiceProvider();
     }
 }

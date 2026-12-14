@@ -27,7 +27,7 @@
                        HorizontalAlignment="Left"/>
             <NumericUpDown Grid.Column="1" 
                            Margin="10,10"
-                           Minimum="0"
+                           Minimum="1"
                            Increment="1"
                            ParsingNumberStyle="Integer"
                            FormatString="0"
@@ -74,10 +74,10 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Left"/>
             <Grid Grid.Row="1" ColumnDefinitions="*, *" Margin="10">
-                <RadioButton GroupName="First Group" Grid.Column="0" IsChecked="{Binding IsCheckedDefaultFormat}"
-                             Content="Con formato &quot;0001&quot;" FontSize="18"/>
-                <RadioButton GroupName="First Group" Grid.Column="1"
-                             Content="Con formato &quot;1&quot;" FontSize="18"/>
+                <RadioButton GroupName="NumberFormat" Grid.Column="0" IsChecked="{Binding IsZeroPadded}"
+                             Content="{x:Static resources:AppResources.FormatoCeros}" FontSize="18"/>
+                <RadioButton GroupName="NumberFormat" Grid.Column="1"
+                             Content="{x:Static resources:AppResources.FormatoSimple}" FontSize="18"/>
             </Grid>
             
         </Grid>

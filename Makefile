@@ -1,28 +1,34 @@
-# Variables
-.PHONY: package # Ambiguous reference with package folder
+.PHONY: restore build format test package package-mac package-win clean all
+
 SOLUTION = $(CURDIR)/GeneracionNumeracionAvalonia.sln
-TEST_PROJECT = $(CURDIR)/GeneracionNumeracionTest/GeneracionNumeracionTest.csproj
-PACKAGE_MAC = $(CURDIR)/package/Macos/packaging.sh
-PACKAGE_WIN = $(CURDIR)/package/Win/packaging.sh
-# Tareas
+DOTNET ?= dotnet
+export DOTNET
+
 restore:
-	dotnet restore $(SOLUTION)
-	@echo $(PACKAGE)
+	$(DOTNET) restore $(SOLUTION)
 
 build:
-	dotnet build $(SOLUTION)
+	$(DOTNET) build $(SOLUTION)
 
 format:
-	dotnet format $(SOLUTION)
+	$(DOTNET) format $(SOLUTION)
 
-test: 
-	dotnet format $(SOLUTION) --verify-no-changes
-	dotnet test $(TEST_PROJECT)
+test:
+	$(DOTNET) format $(SOLUTION) --verify-no-changes
+	$(DOTNET) test $(SOLUTION)
 
-package:
-	@echo "Generation Mac Os package"
-	sh $(PACKAGE_MAC)
-	@echo "Generation Win package"
-	sh $(PACKAGE_WIN)
+# El instalador de Windows (Inno Setup) solo se genera en Windows / GitHub Actions;
+# aquí se publica el .exe portable.
+package: package-mac package-win
+
+package-mac:
+	bash package/MacOs/packaging.sh
+
+package-win:
+	bash package/Win/publish.sh
+
+clean:
+	rm -rf artifacts installer/output
+	$(DOTNET) clean $(SOLUTION)
 
 all: restore build test package
