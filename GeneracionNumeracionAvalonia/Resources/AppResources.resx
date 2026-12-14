@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 	<resheader name="resmimetype">
 		<value>text/microsoft-resx</value>
@@ -12,7 +12,6 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
-
 	<data name="Error" xml:space="preserve">
 		<value>Error</value>
 	</data>
@@ -22,14 +21,20 @@
 	<data name="ErrorRuta" xml:space="preserve">
 		<value>Se ha producido un error al obtener la ruta.</value>
 	</data>
+	<data name="ErrorGuardar" xml:space="preserve">
+		<value>No se ha podido guardar el archivo. Comprueba que no esté abierto en otro programa.</value>
+	</data>
 	<data name="GuardadoCorrectamente" xml:space="preserve">
 		<value>Se ha guardado correctamente.</value>
 	</data>
 	<data name="ErrorGenerico" xml:space="preserve">
 		<value>Se ha producido un error.</value>
 	</data>
+	<data name="ErrorInicioVacio" xml:space="preserve">
+		<value>Introduce un valor de Inicio.</value>
+	</data>
 	<data name="ErrorFinMenor0" xml:space="preserve">
-		<value>El registro Fin no puede ser menor 0.</value>
+		<value>El registro Fin debe ser mayor que 0.</value>
 	</data>
 	<data name="ErrorFinMenorInicio" xml:space="preserve">
 		<value>El registro Fin no puede ser menor o igual que el de Inicio.</value>
@@ -37,8 +42,15 @@
 	<data name="ErrorNumeradores0" xml:space="preserve">
 		<value>Los numeradores no pueden ser menor o igual a 0.</value>
 	</data>
+	<data name="ErrorMasNumeradoresQueRegistros" xml:space="preserve">
+		<value>Hay más numeradores que registros entre Inicio y Fin.</value>
+	</data>
+	<data name="ErrorLimiteExcel" xml:space="preserve">
+		<value>El archivo supera los límites de Excel (16.384 columnas y 1.048.576 filas). Usa CSV o reduce el rango.</value>
+	</data>
 	<data name="DescuadreRegistroNumeradores" xml:space="preserve">
-		<value>Descuadre de registros y numeradores\n ¿Desea Continuar?.</value>
+		<value>Los registros no se pueden repartir a partes iguales entre los numeradores; los últimos {0} registros no se incluirán.
+¿Desea continuar?</value>
 	</data>
 	<data name="Numerador" xml:space="preserve">
 		<value>Numerador </value>
@@ -65,7 +77,7 @@
 		<value>Generar</value>
 	</data>
 	<data name="Copyright" xml:space="preserve">
-		<value>Copyright © 2024 | Artes Gráficas Díaz-Hellín</value>
+		<value>Copyright © 2024-2026 | Artes Gráficas Díaz-Hellín</value>
 	</data>
 	<data name="GeneradorBaseDatos" xml:space="preserve">
 		<value>Generador de Base de Datos</value>
@@ -76,23 +88,37 @@
 	<data name="FormatoSalida" xml:space="preserve">
 		<value>Formato salida: </value>
 	</data>
+	<data name="FormatoCeros" xml:space="preserve">
+		<value>Con formato "0001"</value>
+	</data>
+	<data name="FormatoSimple" xml:space="preserve">
+		<value>Con formato "1"</value>
+	</data>
 	<data name="ArchivoExcel" xml:space="preserve">
-		<value>Archivo excel (*.xlsx) | *.xlsx</value>
+		<value>Archivo Excel (*.xlsx)</value>
 	</data>
 	<data name="ArchivoCSV" xml:space="preserve">
-		<value>Valores Separados por comas | *.csv</value>
+		<value>Valores separados por punto y coma (*.csv)</value>
 	</data>
 	<data name="GuardarNumerador" xml:space="preserve">
 		<value>Guardar Numerador</value>
 	</data>
-	<data name="xlsx" xml:space="preserve">
-		<value>.xlsx</value>
+	<data name="MenuArchivo" xml:space="preserve">
+		<value>Archivo</value>
 	</data>
-	<data name="csv" xml:space="preserve">
-		<value>.csv</value>
+	<data name="MenuSalir" xml:space="preserve">
+		<value>Salir</value>
+	</data>
+	<data name="MenuAyuda" xml:space="preserve">
+		<value>Ayuda</value>
+	</data>
+	<data name="MenuVersion" xml:space="preserve">
+		<value>Versión</value>
+	</data>
+	<data name="Version" xml:space="preserve">
+		<value>Versión: {0}</value>
 	</data>
 	<data name="SalirPregunta" xml:space="preserve">
-		<value>¿Estas seguro que quieres salir de la aplicación?</value>
+		<value>¿Estás seguro de que quieres salir de la aplicación?</value>
 	</data>
 </root>
-

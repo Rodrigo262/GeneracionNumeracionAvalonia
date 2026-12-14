@@ -403,3 +403,8 @@ App/
 *.sln.iml
 
 .DS_Store
+
+# Salidas de empaquetado
+artifacts/
+installer/output/
+

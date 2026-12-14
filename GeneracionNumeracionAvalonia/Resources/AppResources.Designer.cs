@@ -67,7 +67,7 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Valores Separados por comas | *.csv.
+        ///   Looks up a localized string similar to Valores separados por punto y coma (*.csv).
         /// </summary>
         public static string ArchivoCSV {
             get {
@@ -76,7 +76,7 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Archivo excel (*.xlsx) | *.xlsx.
+        ///   Looks up a localized string similar to Archivo Excel (*.xlsx).
         /// </summary>
         public static string ArchivoExcel {
             get {
@@ -94,7 +94,7 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Copyright © 2024 | Artes Gráficas Díaz-Hellín.
+        ///   Looks up a localized string similar to Copyright © 2024-2026 | Artes Gráficas Díaz-Hellín.
         /// </summary>
         public static string Copyright {
             get {
@@ -103,16 +103,8 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .csv.
-        /// </summary>
-        public static string csv {
-            get {
-                return ResourceManager.GetString("csv", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Descuadre de registros y numeradores\n ¿Desea Continuar?..
+        ///   Looks up a localized string similar to Los registros no se pueden repartir a partes iguales entre los numeradores; los últimos {0} registros no se incluirán.
+        ///¿Desea continuar?.
         /// </summary>
         public static string DescuadreRegistroNumeradores {
             get {
@@ -130,7 +122,7 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to El registro Fin no puede ser menor 0..
+        ///   Looks up a localized string similar to El registro Fin debe ser mayor que 0..
         /// </summary>
         public static string ErrorFinMenor0 {
             get {
@@ -153,6 +145,42 @@ namespace GeneracionNumeracionAvalonia.Resources {
         public static string ErrorGenerico {
             get {
                 return ResourceManager.GetString("ErrorGenerico", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se ha podido guardar el archivo. Comprueba que no esté abierto en otro programa..
+        /// </summary>
+        public static string ErrorGuardar {
+            get {
+                return ResourceManager.GetString("ErrorGuardar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Introduce un valor de Inicio..
+        /// </summary>
+        public static string ErrorInicioVacio {
+            get {
+                return ResourceManager.GetString("ErrorInicioVacio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El archivo supera los límites de Excel (16.384 columnas y 1.048.576 filas). Usa CSV o reduce el rango..
+        /// </summary>
+        public static string ErrorLimiteExcel {
+            get {
+                return ResourceManager.GetString("ErrorLimiteExcel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hay más numeradores que registros entre Inicio y Fin..
+        /// </summary>
+        public static string ErrorMasNumeradoresQueRegistros {
+            get {
+                return ResourceManager.GetString("ErrorMasNumeradoresQueRegistros", resourceCulture);
             }
         }
         
@@ -191,13 +219,31 @@ namespace GeneracionNumeracionAvalonia.Resources {
                 return ResourceManager.GetString("Formato", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Con formato &quot;0001&quot;.
+        /// </summary>
+        public static string FormatoCeros {
+            get {
+                return ResourceManager.GetString("FormatoCeros", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Formato salida: .
         /// </summary>
         public static string FormatoSalida {
             get {
                 return ResourceManager.GetString("FormatoSalida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Con formato &quot;1&quot;.
+        /// </summary>
+        public static string FormatoSimple {
+            get {
+                return ResourceManager.GetString("FormatoSimple", resourceCulture);
             }
         }
         
@@ -247,6 +293,42 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Archivo.
+        /// </summary>
+        public static string MenuArchivo {
+            get {
+                return ResourceManager.GetString("MenuArchivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ayuda.
+        /// </summary>
+        public static string MenuAyuda {
+            get {
+                return ResourceManager.GetString("MenuAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Salir.
+        /// </summary>
+        public static string MenuSalir {
+            get {
+                return ResourceManager.GetString("MenuSalir", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Versión.
+        /// </summary>
+        public static string MenuVersion {
+            get {
+                return ResourceManager.GetString("MenuVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Numerador .
         /// </summary>
         public static string Numerador {
@@ -283,7 +365,7 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ¿Estas seguro que quieres salir de la aplicación?.
+        ///   Looks up a localized string similar to ¿Estás seguro de que quieres salir de la aplicación?.
         /// </summary>
         public static string SalirPregunta {
             get {
@@ -292,11 +374,11 @@ namespace GeneracionNumeracionAvalonia.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to .xlsx.
+        ///   Looks up a localized string similar to Versión: {0}.
         /// </summary>
-        public static string xlsx {
+        public static string Version {
             get {
-                return ResourceManager.GetString("xlsx", resourceCulture);
+                return ResourceManager.GetString("Version", resourceCulture);
             }
         }
     }

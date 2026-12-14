@@ -18,19 +18,12 @@
     <DockPanel>
             <Menu DockPanel.Dock="Top">
 
-              <MenuItem Header="Archivo">
-                <MenuItem Header="Abrir"/>
-                <Separator/>
-                <MenuItem Header="Salir" Command="{Binding ShutdownCommand}"/>
+              <MenuItem Header="{x:Static resources:AppResources.MenuArchivo}">
+                <MenuItem Header="{x:Static resources:AppResources.MenuSalir}" Command="{Binding ShutdownCommand}"/>
               </MenuItem>
 
-              <MenuItem Header="Edición">
-                <MenuItem Header="Copiar"/>
-                <MenuItem Header="Pegar"/>
-              </MenuItem>
-
-              <MenuItem Header="Ayuda">
-                <MenuItem Header="Versión" Command="{Binding VersionCommand}" />
+              <MenuItem Header="{x:Static resources:AppResources.MenuAyuda}">
+                <MenuItem Header="{x:Static resources:AppResources.MenuVersion}" Command="{Binding ShowVersionCommand}" />
               </MenuItem>
 
             </Menu>

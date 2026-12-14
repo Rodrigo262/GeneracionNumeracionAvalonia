@@ -1,131 +1,93 @@
 name: Build and Package
 
 on:
- push:
+  push:
     branches:
       - main
- pull_request:
+  pull_request:
     branches:
       - main
 
 jobs:
-  macos:
-    runs-on: macos-latest
-
+  test:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          global-json-file: global.json
 
-      - name: Restore dependencies
-        run: dotnet restore GeneracionNumeracionAvalonia.sln
-
-      - name: Build
-        run: dotnet build GeneracionNumeracionAvalonia.sln --configuration Release
+      - name: Check format
+        run: dotnet format GeneracionNumeracionAvalonia.sln --verify-no-changes
 
       - name: Test
-        run: dotnet test GeneracionNumeracionTest/GeneracionNumeracionTest.csproj
+        run: dotnet test GeneracionNumeracionAvalonia.sln --configuration Release
 
-      - name: Package macOS
-        run: |
-          sh package/Macos/packaging.sh
+  macos:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
 
-      - name: Upload macOS artifact
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Package macOS (universal arm64 + x64)
+        run: bash package/MacOs/packaging.sh
+
+      - name: Upload macOS package
         uses: actions/upload-artifact@v4
         with:
           name: GeneracionNumeracion-macos-pkg
-          path: ${{ github.workspace }}/GeneracionNumeracion-*.pkg
+          path: artifacts/GeneracionNumeracion-*.pkg
 
   windows:
+    needs: test
     runs-on: windows-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
-
-      - name: Restore dependencies
-        run: dotnet restore GeneracionNumeracionAvalonia.sln
-
-      - name: Build
-        run: dotnet build GeneracionNumeracionAvalonia.sln --configuration Release
-
-      - name: Test
-        run: dotnet test GeneracionNumeracionTest/GeneracionNumeracionTest.csproj
+          global-json-file: global.json
 
       - name: Publish Windows app
-        shell: powershell
-        run: |
-          dotnet publish `
-            GeneracionNumeracionAvalonia/GeneracionNumeracionAvalonia.csproj `
-            -c Release `
-            -f net8.0 `
-            -r win-x64 `
-            /p:PublishSingleFile=true `
-            /p:PublishTrimmed=true `
-            /p:IncludeNativeLibrariesForSelfExtract=true
+        shell: bash
+        run: bash package/Win/publish.sh
 
-      - name: Rename executable with short commit hash
+      - name: Read version
+        id: version
         shell: bash
         run: |
-          HASH=$(git rev-parse --short HEAD)
-          echo "Short commit hash: ${HASH}"
-
-          mv GeneracionNumeracionAvalonia/bin/Release/net8.0/win-x64/publish/*.exe \
-          GeneracionNumeracionAvalonia/bin/Release/net8.0/win-x64/publish/GeneracionNumeracion-${HASH}.exe
+          echo "version=$(dotnet msbuild GeneracionNumeracionAvalonia/GeneracionNumeracionAvalonia.csproj -getProperty:Version)" >> "$GITHUB_OUTPUT"
+          echo "hash=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Install Inno Setup
-        run: choco install innosetup -y
+        run: choco install innosetup -y --no-progress
 
       - name: Build Windows installer
-        shell: cmd
+        shell: pwsh
         run: |
-          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\setup.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.version.outputs.version }} installer\setup.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Rename installer with short commit hash
+      - name: Name artifacts with version and commit
         shell: bash
         run: |
-          HASH=$(git rev-parse --short HEAD)
-
-          mv installer/output/GeneracionNumeracionSetup.exe \
-          installer/output/GeneracionNumeracionSetup-${HASH}.exe
-
-      - name: Upload Windows executable
-        uses: actions/upload-artifact@v4
-        with:
-          name: GeneracionNumeracion-windows-exe
-          path: GeneracionNumeracionAvalonia/bin/Release/net8.0/win-x64/publish/GeneracionNumeracion-*.exe
+          SUFFIX="${{ steps.version.outputs.version }}-${{ steps.version.outputs.hash }}"
+          mv installer/output/GeneracionNumeracionSetup.exe "artifacts/GeneracionNumeracionSetup-$SUFFIX.exe"
+          cp artifacts/win-x64/GeneracionNumeracion.exe "artifacts/GeneracionNumeracion-$SUFFIX.exe"
 
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: GeneracionNumeracion-windows-setup
-          path: installer/output/GeneracionNumeracionSetup-*.exe
+          path: artifacts/GeneracionNumeracionSetup-*.exe
 
-  cleanup-macos:
-    runs-on: macos-latest
-    needs: [macos]
-
-    steps:
-      - name: Clean workspace for macOS
-        run: |
-          rm -rf ./* || true
-          rm -rf ./.??* || true
-
-  cleanup-windows:
-    runs-on: windows-latest
-    needs: [windows]
-
-    steps:
-      - name: Clean workspace for Windows
-        shell: powershell
-        run: |
-          Remove-Item -Path * -Force -Recurse -ErrorAction SilentlyContinue
+      - name: Upload Windows portable executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeneracionNumeracion-windows-exe
+          path: artifacts/GeneracionNumeracion-*.exe
