@@ -48,15 +48,26 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- La clase AppResources se genera al compilar (ya no hace falta Visual Studio para regenerarla). -->
+    <!--
+      AppResources.Designer.cs vive junto al .resx y está en git, para que VS Code, Rider y Visual Studio
+      vean la clase AppResources sin compilar antes. Al compilar, MSBuild lo regenera desde el .resx
+      (así nunca se queda desfasado), y los IDE lo regeneran con PublicResXFileCodeGenerator.
+    -->
     <EmbeddedResource Update="Resources\AppResources.resx">
-      <StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>AppResources.Designer.cs</LastGenOutput>
+      <StronglyTypedFileName>Resources\AppResources.Designer.cs</StronglyTypedFileName>
       <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
       <StronglyTypedNamespace>GeneracionNumeracionAvalonia.Resources</StronglyTypedNamespace>
       <StronglyTypedClassName>AppResources</StronglyTypedClassName>
       <PublicClass>true</PublicClass>
     </EmbeddedResource>
-    <!-- Si un IDE vuelve a generar la copia antigua junto al .resx, se ignora para no duplicar la clase. -->
-    <Compile Remove="Resources\AppResources.Designer.cs" />
+    <Compile Update="Resources\AppResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AppResources.resx</DependentUpon>
+    </Compile>
+    <!-- En una compilación real lo añade MSBuild al generarlo; se quita del glob para no compilarlo dos veces. -->
+    <Compile Remove="Resources\AppResources.Designer.cs" Condition="'$(DesignTimeBuild)' != 'true'" />
   </ItemGroup>
 </Project>
