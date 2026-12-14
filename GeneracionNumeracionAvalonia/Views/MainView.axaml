@@ -4,120 +4,195 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:resources="clr-namespace:GeneracionNumeracionAvalonia.Resources"
              xmlns:vm="clr-namespace:GeneracionNumeracionAvalonia.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="540"
              x:Class="GeneracionNumeracionAvalonia.Views.MainView"
-             x:DataType="vm:MainWindowViewModel">
+             x:DataType="vm:MainWindowViewModel"
+             Background="{StaticResource DeskBrush}">
 
- <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, *, Auto">
-        <Grid Grid.Row="0" Margin="10">
-            <TextBlock Text="{x:Static resources:AppResources.GeneradorBaseDatos}"
-                       Foreground="{StaticResource PrimaryBrush}"     
-                       FontSize="24"
-                       Margin="10,10"
-                       FontWeight="Bold"
-                       TextAlignment="Center"/>
+    <UserControl.Resources>
+        <!-- Cifras tabulares: todos los números ocupan lo mismo y quedan alineados en columna. -->
+        <FontFeatureCollection x:Key="TabularFigures">
+            <FontFeature Tag="tnum" Value="1" />
+        </FontFeatureCollection>
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto, Auto" Margin="24,20,24,12">
+
+        <TextBlock Grid.Row="0"
+                   Text="{x:Static resources:AppResources.GeneradorBaseDatos}"
+                   Foreground="{StaticResource PrimaryBrush}"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   LetterSpacing="-0.3"
+                   Margin="0,0,0,20" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="280, 28, *">
+
+            <!-- Ajustes, en el orden en que se piensan. -->
+            <StackPanel Grid.Column="0" Spacing="18">
+
+                <StackPanel>
+                    <TextBlock Classes="label" Text="{x:Static resources:AppResources.Rango}" />
+                    <Grid ColumnDefinitions="*, Auto, *">
+                        <NumericUpDown Grid.Column="0"
+                                       Minimum="0"
+                                       Increment="1"
+                                       FormatString="0"
+                                       ParsingNumberStyle="Integer"
+                                       Value="{Binding Start}"
+                                       AutomationProperties.Name="{x:Static resources:AppResources.Inicio}" />
+                        <TextBlock Grid.Column="1"
+                                   Classes="muted"
+                                   Text="{x:Static resources:AppResources.A}"
+                                   FontSize="15"
+                                   Margin="10,0"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="2"
+                                       Minimum="0"
+                                       Increment="1"
+                                       FormatString="0"
+                                       ParsingNumberStyle="Integer"
+                                       Value="{Binding End}"
+                                       AutomationProperties.Name="{x:Static resources:AppResources.Fin}" />
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Classes="label" Text="{x:Static resources:AppResources.NumeroNumeradores}" />
+                    <NumericUpDown Width="130"
+                                   HorizontalAlignment="Left"
+                                   Minimum="1"
+                                   Increment="1"
+                                   FormatString="0"
+                                   ParsingNumberStyle="Integer"
+                                   Value="{Binding Counters}"
+                                   AutomationProperties.Name="{x:Static resources:AppResources.NumeroNumeradores}" />
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Classes="label" Text="{x:Static resources:AppResources.Formato}" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Classes="segment first"
+                                     GroupName="NumberFormat"
+                                     IsChecked="{Binding IsZeroPadded}"
+                                     Content="{x:Static resources:AppResources.FormatoCeros}" />
+                        <RadioButton Classes="segment last"
+                                     GroupName="NumberFormat"
+                                     Content="{x:Static resources:AppResources.FormatoSimple}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Classes="label" Text="{x:Static resources:AppResources.FormatoSalida}" />
+                    <ComboBox HorizontalAlignment="Stretch"
+                              ItemsSource="{Binding Extensions}"
+                              SelectedIndex="{Binding SelectedFormat}"
+                              AutomationProperties.Name="{x:Static resources:AppResources.FormatoSalida}" />
+                </StackPanel>
+
+                <!-- Avisos al momento, sin ventanas emergentes. -->
+                <TextBlock Text="{Binding InputError}"
+                           IsVisible="{Binding InputError, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="{StaticResource ErrorBrush}"
+                           FontSize="13"
+                           TextWrapping="Wrap" />
+
+                <Border IsVisible="{Binding RemainderText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Background="{StaticResource WarningBackgroundBrush}"
+                        CornerRadius="6"
+                        Padding="10,8">
+                    <TextBlock Text="{Binding RemainderText}"
+                               Foreground="{StaticResource WarningForegroundBrush}"
+                               FontSize="13"
+                               TextWrapping="Wrap" />
+                </Border>
+            </StackPanel>
+
+            <!-- Vista previa: un talón por numerador con sus primeros números y el último. -->
+            <DockPanel Grid.Column="2">
+                <TextBlock DockPanel.Dock="Top" Classes="label" Text="{x:Static resources:AppResources.VistaPrevia}" />
+
+                <TextBlock DockPanel.Dock="Top"
+                           IsVisible="{Binding IsPreviewEmpty}"
+                           Classes="muted"
+                           Text="{x:Static resources:AppResources.VistaPreviaVacia}"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           MaxWidth="320"
+                           HorizontalAlignment="Left"
+                           Margin="0,4,0,0" />
+
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding PreviewColumns}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel ItemSpacing="8" LineSpacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PreviewColumn">
+                                <Panel Width="108">
+                                    <!-- Borde troquelado del talón. -->
+                                    <Rectangle Fill="{StaticResource PaperBrush}"
+                                               Stroke="{StaticResource LineBrush}"
+                                               StrokeThickness="1"
+                                               StrokeDashArray="4,3"
+                                               RadiusX="4"
+                                               RadiusY="4" />
+                                    <StackPanel Margin="12,10,12,12">
+                                        <TextBlock Text="{Binding Title}"
+                                                   Classes="muted"
+                                                   FontSize="12"
+                                                   Margin="0,0,0,4" />
+                                        <ItemsControl ItemsSource="{Binding Numbers}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <TextBlock Text="{Binding}"
+                                                               Foreground="{StaticResource InkBrush}"
+                                                               FontSize="19"
+                                                               FontWeight="SemiBold"
+                                                               FontFeatures="{StaticResource TabularFigures}"
+                                                               LineHeight="28" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Panel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
         </Grid>
 
-        <Grid Grid.Row="1" Margin="10" ColumnDefinitions="*, *">
-            <TextBlock Grid.Column="0"
-                       Text="{x:Static resources:AppResources.NumeroNumeradores}"
-                       FontSize="18"
-                       Margin="10,10"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Left"/>
-            <NumericUpDown Grid.Column="1" 
-                           Margin="10,10"
-                           Minimum="1"
-                           Increment="1"
-                           ParsingNumberStyle="Integer"
-                           FormatString="0"
-                           Value="{Binding Counters}"/>
-        </Grid>
-
-        <Grid Grid.Row="2" Margin="10" ColumnDefinitions="Auto,*,Auto,*">
-
-            <TextBlock Grid.Column="0"
-                       Text="{x:Static resources:AppResources.Inicio}"
-                       Margin="10,10"
-                       VerticalAlignment="Center"
-                       FontSize="18"/>
-
-            <NumericUpDown Grid.Column="1" 
-                           Margin="10,10"
-                           Minimum="0"
-                           Increment="1" 
-                           FormatString="0"
-                           ParsingNumberStyle="Integer"
-                           Value="{Binding Start}"/>
-
-            <TextBlock Grid.Column="2"
-                       Text="{x:Static resources:AppResources.Fin}"
-                       Margin="10,10"
-                       VerticalAlignment="Center"
-                       FontSize="18"/>
-
-            <NumericUpDown Grid.Column="3" 
-                           Margin="10,10"
-                           Minimum="0"
-                           Increment="1"
-                           ParsingNumberStyle="Integer"
-                           FormatString="0"
-                           Value="{Binding End}"/>
-        </Grid>
-
-        
-        <Grid Grid.Row="3" RowDefinitions="Auto, Auto" Margin="10">
-            <TextBlock Grid.Row="0"
-                           Text="{x:Static resources:AppResources.Formato}"
-                           FontSize="18"
-                           Margin="10,10"
-                           VerticalAlignment="Center"
-                           HorizontalAlignment="Left"/>
-            <Grid Grid.Row="1" ColumnDefinitions="*, *" Margin="10">
-                <RadioButton GroupName="NumberFormat" Grid.Column="0" IsChecked="{Binding IsZeroPadded}"
-                             Content="{x:Static resources:AppResources.FormatoCeros}" FontSize="18"/>
-                <RadioButton GroupName="NumberFormat" Grid.Column="1"
-                             Content="{x:Static resources:AppResources.FormatoSimple}" FontSize="18"/>
+        <!-- Resumen del reparto y acción principal. -->
+        <Border Grid.Row="2"
+                BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="0,14,0,0"
+                Margin="0,16,0,0">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding SummaryText}"
+                           Foreground="{StaticResource PrimaryBrush}"
+                           FontSize="15"
+                           FontFeatures="{StaticResource TabularFigures}"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1"
+                        Classes="primary"
+                        Command="{Binding GenerateCommand}"
+                        Content="{x:Static resources:AppResources.Generar}" />
             </Grid>
-            
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="Auto, *" Margin="0,14,0,0">
+            <Image Grid.Column="0" Source="/Assets/logoAzul.png" Width="30" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1"
+                       Classes="muted"
+                       Text="{x:Static resources:AppResources.Copyright}"
+                       FontSize="11"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center" />
         </Grid>
-
-        <Grid Grid.Row="4" ColumnDefinitions="Auto, *" Margin="10">
-            <TextBlock Grid.Column="0"
-                           Text="{x:Static resources:AppResources.FormatoSalida}"
-                           FontSize="18"
-                           Margin="10,10"
-                           VerticalAlignment="Center"
-                           HorizontalAlignment="Left"/>
-
-            <ComboBox Grid.Column="1"
-                      Margin="10,10"
-                      HorizontalAlignment="Stretch"
-                      ItemsSource="{Binding Extensions}"
-                      SelectedIndex="{Binding SelectedFormat}"/>
-        </Grid>
-        
-        <Button Grid.Row="5"
-                Margin="10,10"
-                HorizontalAlignment="Stretch"
-                Command="{Binding GenerateCommand}"
-                Background="LightBlue">
-            <TextBlock Text="{x:Static resources:AppResources.Generar}"
-                       TextAlignment="Center"
-                       FontWeight="Bold"
-                       FontSize="20"
-                       Margin="10,10"
-                       Foreground="{StaticResource PrimaryBrush}"/>
-        </Button>
-
-        <Image Source="/Assets/logoAzul.png" Width="50"
-               Grid.Row="6"
-               VerticalAlignment="Bottom"/>
-
-        <TextBlock Grid.Row="7"
-                   Text="{x:Static resources:AppResources.Copyright}"
-                   Margin="10,10"
-                   FontSize="12"
-                   HorizontalAlignment="Center"/>
     </Grid>
 </UserControl>

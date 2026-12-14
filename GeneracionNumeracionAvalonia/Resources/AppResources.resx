@@ -65,40 +65,40 @@
 		<value>a</value>
 	</data>
 	<data name="NumeroNumeradores" xml:space="preserve">
-		<value>Número de numeradores: </value>
+		<value>Numeradores</value>
 	</data>
 	<data name="Inicio" xml:space="preserve">
-		<value>Inicio: </value>
+		<value>Inicio</value>
 	</data>
 	<data name="Fin" xml:space="preserve">
-		<value>Fin: </value>
+		<value>Fin</value>
 	</data>
 	<data name="Generar" xml:space="preserve">
-		<value>Generar</value>
+		<value>Generar archivo</value>
 	</data>
 	<data name="Copyright" xml:space="preserve">
-		<value>Copyright © 2024-2026 | Artes Gráficas Díaz-Hellín</value>
+		<value>Copyright © 2024-2027 | Artes Gráficas Díaz-Hellín</value>
 	</data>
 	<data name="GeneradorBaseDatos" xml:space="preserve">
-		<value>Generador de Base de Datos</value>
+		<value>Generador de numeración</value>
 	</data>
 	<data name="Formato" xml:space="preserve">
-		<value>Formato: </value>
+		<value>Formato</value>
 	</data>
 	<data name="FormatoSalida" xml:space="preserve">
-		<value>Formato salida: </value>
+		<value>Archivo</value>
 	</data>
 	<data name="FormatoCeros" xml:space="preserve">
-		<value>Con formato "0001"</value>
+		<value>0001</value>
 	</data>
 	<data name="FormatoSimple" xml:space="preserve">
-		<value>Con formato "1"</value>
+		<value>1</value>
 	</data>
 	<data name="ArchivoExcel" xml:space="preserve">
-		<value>Archivo Excel (*.xlsx)</value>
+		<value>Excel (.xlsx)</value>
 	</data>
 	<data name="ArchivoCSV" xml:space="preserve">
-		<value>Valores separados por punto y coma (*.csv)</value>
+		<value>CSV separado por punto y coma (.csv)</value>
 	</data>
 	<data name="GuardarNumerador" xml:space="preserve">
 		<value>Guardar Numerador</value>
@@ -120,5 +120,26 @@
 	</data>
 	<data name="SalirPregunta" xml:space="preserve">
 		<value>¿Estás seguro de que quieres salir de la aplicación?</value>
+	</data>
+	<data name="Rango" xml:space="preserve">
+		<value>Rango</value>
+	</data>
+	<data name="VistaPrevia" xml:space="preserve">
+		<value>Vista previa</value>
+	</data>
+	<data name="VistaPreviaVacia" xml:space="preserve">
+		<value>Escribe el inicio y el fin del rango para ver cómo se reparten los números.</value>
+	</data>
+	<data name="Resumen" xml:space="preserve">
+		<value>{0} × {1} = {2} números</value>
+	</data>
+	<data name="SobraUno" xml:space="preserve">
+		<value>Sobra 1 número; no se incluirá en el archivo.</value>
+	</data>
+	<data name="SobranVarios" xml:space="preserve">
+		<value>Sobran {0} números; no se incluirán en el archivo.</value>
+	</data>
+	<data name="MasNumeradores" xml:space="preserve">
+		<value>y {0} más</value>
 	</data>
 </root>

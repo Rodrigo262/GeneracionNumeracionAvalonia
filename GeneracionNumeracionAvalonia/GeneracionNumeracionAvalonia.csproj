@@ -13,13 +13,13 @@
     <RootNamespace>GeneracionNumeracionAvalonia</RootNamespace>
 
     <!-- Única fuente de la versión: la leen la app, el instalador de Windows y el .pkg de macOS. -->
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
 
     <Title>Generador Numeración</Title>
     <Description>Generador Numeración</Description>
     <Company>Artes Gráficas Díaz-Hellín</Company>
     <Product>GeneradorNumeracion</Product>
-    <Copyright>Copyright © 2024-2026 Artes Gráficas Díaz-Hellín</Copyright>
+    <Copyright>Copyright © 2024-2027 Artes Gráficas Díaz-Hellín</Copyright>
     <ApplicationIcon>Assets\counter.ico</ApplicationIcon>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
