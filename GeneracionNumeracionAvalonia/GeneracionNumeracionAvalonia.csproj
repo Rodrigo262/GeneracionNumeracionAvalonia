@@ -13,7 +13,7 @@
     <RootNamespace>GeneracionNumeracionAvalonia</RootNamespace>
 
     <!-- Única fuente de la versión: la leen la app, el instalador de Windows y el .pkg de macOS. -->
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
 
     <Title>Generador Numeración</Title>
     <Description>Generador Numeración</Description>

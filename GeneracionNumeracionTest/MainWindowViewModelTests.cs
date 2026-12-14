@@ -166,6 +166,89 @@ public class MainWindowViewModelTests
         _messageBox.Verify(m => m.ShowAsync(It.IsAny<string>(), "Versión: 1.2.3", ButtonEnum.Ok, Icon.Info), Times.Once);
     }
 
+    [Test]
+    public void Preview_WithoutEnd_IsEmptyAndShowsNoError()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(_viewModel.IsPreviewEmpty, Is.True);
+            Assert.That(_viewModel.InputError, Is.Null);
+            Assert.That(_viewModel.PreviewColumns, Is.Empty);
+        });
+    }
+
+    [Test]
+    public void Preview_ValidInput_ShowsFirstNumbersAndLastOfEachCounter()
+    {
+        SetValidInput(start: 1, end: 1000, counters: 4);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(_viewModel.IsPreviewEmpty, Is.False);
+            Assert.That(_viewModel.PreviewColumns, Has.Count.EqualTo(4));
+            Assert.That(_viewModel.PreviewColumns[0].Title, Is.EqualTo("Numerador 1"));
+            Assert.That(_viewModel.PreviewColumns[0].Numbers, Is.EqualTo(new[] { "0001", "0002", "⋮", "0250" }));
+            Assert.That(_viewModel.PreviewColumns[3].Numbers, Is.EqualTo(new[] { "0751", "0752", "⋮", "1000" }));
+            Assert.That(_viewModel.SummaryText, Is.EqualTo("4 × 250 = 1.000 números"));
+            Assert.That(_viewModel.RemainderText, Is.Null);
+            Assert.That(_viewModel.MoreCountersText, Is.Null);
+        });
+    }
+
+    [Test]
+    public void Preview_FollowsNumberFormatAndShowsShortColumnsInFull()
+    {
+        SetValidInput(start: 1, end: 6, counters: 2);
+        _viewModel.IsZeroPadded = false;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(_viewModel.PreviewColumns[0].Numbers, Is.EqualTo(new[] { "1", "2", "3" }));
+            Assert.That(_viewModel.PreviewColumns[1].Numbers, Is.EqualTo(new[] { "4", "5", "6" }));
+        });
+    }
+
+    [Test]
+    public void Preview_ManyCounters_ShowsFirstSixAndCountsTheRest()
+    {
+        SetValidInput(start: 1, end: 100, counters: 10);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(_viewModel.PreviewColumns, Has.Count.EqualTo(MainWindowViewModel.MaxPreviewColumns));
+            Assert.That(_viewModel.MoreCountersText, Is.EqualTo("y 2 más"));
+        });
+    }
+
+    [TestCase(51, 2, "Sobra 1 número; no se incluirá en el archivo.")]
+    public void Preview_Remainder_ShowsWarning(int end, int counters, string expected)
+    {
+        SetValidInput(start: 1, end: end, counters: counters);
+
+        Assert.That(_viewModel.RemainderText, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void Preview_RemainderOfSeveral_UsesPlural()
+    {
+        SetValidInput(start: 1, end: 11, counters: 4);
+
+        Assert.That(_viewModel.RemainderText, Is.EqualTo("Sobran 3 números; no se incluirán en el archivo."));
+    }
+
+    [Test]
+    public void Preview_InvalidInput_ShowsErrorInsteadOfPreview()
+    {
+        SetValidInput(start: 10, end: 5, counters: 1);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(_viewModel.InputError, Is.EqualTo("El registro Fin no puede ser menor o igual que el de Inicio."));
+            Assert.That(_viewModel.IsPreviewEmpty, Is.True);
+            Assert.That(_viewModel.SummaryText, Is.Null);
+        });
+    }
+
     void SetValidInput(int start, int end, int counters)
     {
         _viewModel.Start = start;

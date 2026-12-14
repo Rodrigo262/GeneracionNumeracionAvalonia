@@ -50,6 +50,7 @@ public sealed record NumberingRequest(int Start, int End, int Counters, bool Zer
         return $"{Counters} {label} {Start} {AppResources.A} {End}";
     }
 
-    string Format(int value) =>
+    /// <summary>Número tal como saldrá en el archivo.</summary>
+    public string Format(int value) =>
         ZeroPadded ? value.ToString("D4", CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);
 }

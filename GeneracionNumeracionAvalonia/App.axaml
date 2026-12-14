@@ -3,18 +3,124 @@
              x:Class="GeneracionNumeracionAvalonia.App"
              RequestedThemeVariant="Light">
 
-    <Application.Styles>
-        <FluentTheme />
-    </Application.Styles>
     <Application.Resources>
         <ResourceDictionary>
-            <!-- Definición de colores -->
+            <!-- Colores de la marca. -->
             <Color x:Key="PrimaryColor">#253676</Color>
-            <Color x:Key="SecondaryColor">#fdb700</Color>
-            
-            <!-- Definición de pinceles con los colores -->
+            <Color x:Key="SecondaryColor">#FDB700</Color>
+            <Color x:Key="SecondaryHoverColor">#F0AC00</Color>
+
+            <!-- Superficies y texto. -->
+            <Color x:Key="DeskColor">#EEF1F7</Color>
+            <Color x:Key="PaperColor">#FFFFFF</Color>
+            <Color x:Key="LineColor">#C9CFDD</Color>
+            <Color x:Key="MutedColor">#5A6488</Color>
+            <!-- Los números de la vista previa, en negro como salen impresos. -->
+            <Color x:Key="InkColor">#000000</Color>
+
+            <!-- Avisos junto a los campos. -->
+            <Color x:Key="ErrorColor">#B3261E</Color>
+            <Color x:Key="WarningBackgroundColor">#FFF4D6</Color>
+            <Color x:Key="WarningForegroundColor">#7A5300</Color>
+
             <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
             <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}" />
+            <SolidColorBrush x:Key="SecondaryHoverBrush" Color="{StaticResource SecondaryHoverColor}" />
+            <SolidColorBrush x:Key="DeskBrush" Color="{StaticResource DeskColor}" />
+            <SolidColorBrush x:Key="PaperBrush" Color="{StaticResource PaperColor}" />
+            <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+            <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}" />
+            <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
+            <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}" />
+            <SolidColorBrush x:Key="WarningBackgroundBrush" Color="{StaticResource WarningBackgroundColor}" />
+            <SolidColorBrush x:Key="WarningForegroundBrush" Color="{StaticResource WarningForegroundColor}" />
         </ResourceDictionary>
     </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Etiqueta corta encima de cada ajuste. -->
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <Style Selector="TextBlock.muted">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+        </Style>
+
+        <Style Selector="NumericUpDown, ComboBox">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Background" Value="{StaticResource PaperBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+
+        <!-- Formato del número como control segmentado: dos botones pegados, el elegido en azul. -->
+        <Style Selector="RadioButton.segment">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Background" Value="{StaticResource PaperBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="PART_Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{StaticResource LineBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="18,0"
+                            Height="34">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.segment.first">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6,0,0,6" />
+        </Style>
+        <Style Selector="RadioButton.segment.last">
+            <Setter Property="BorderThickness" Value="0,1,1,1" />
+            <Setter Property="CornerRadius" Value="0,6,6,0" />
+        </Style>
+        <Style Selector="RadioButton.segment:pointerover /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{StaticResource DeskBrush}" />
+        </Style>
+        <Style Selector="RadioButton.segment:checked">
+            <Setter Property="Foreground" Value="{StaticResource PaperBrush}" />
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="RadioButton.segment:checked /template/ Border#PART_Border">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="RadioButton.segment:focus-visible /template/ Border#PART_Border">
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+        </Style>
+
+        <!-- Acción principal: el único elemento en amarillo de la marca. -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{StaticResource SecondaryBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="24,0" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource SecondaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource SecondaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+        </Style>
+    </Application.Styles>
 </Application>
