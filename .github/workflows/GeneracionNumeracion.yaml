@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    # Al subir un tag vX.Y.Z se compila y se publica la release con los instaladores.
+    tags:
+      - 'v*'
   pull_request:
     branches:
       - main
@@ -17,6 +20,16 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
+
+      - name: Check tag matches project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          VERSION=$(dotnet msbuild GeneracionNumeracionAvalonia/GeneracionNumeracionAvalonia.csproj -getProperty:Version)
+          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "::error::El tag ${GITHUB_REF_NAME} no coincide con la versión del .csproj (${VERSION}). Usa el tag v${VERSION} o cambia <Version>."
+            exit 1
+          fi
 
       - name: Check format
         run: dotnet format GeneracionNumeracionAvalonia.sln --verify-no-changes
@@ -91,3 +104,26 @@ jobs:
         with:
           name: GeneracionNumeracion-windows-exe
           path: artifacts/GeneracionNumeracion-*.exe
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag
